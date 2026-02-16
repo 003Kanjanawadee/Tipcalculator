@@ -1,5 +1,6 @@
 1:"$Sreact.fragment"
-2:I[97367,["/_next/static/chunks/2f236954d6a65e12.js"],"OutletBoundary"]
-3:"$Sreact.suspense"
-0:{"buildId":"-9cRevFDqfbjZkPSUbH0F","rsc":["$","$1","c",{"children":[["$","div",null,{"children":["$","h1",null,{"children":"Tip Calculator Home"}]}],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"loading":null,"isPartial":false}
-4:null
+2:I[22016,["/_next/static/chunks/7c92e96509cd355e.js"],""]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"BavE5JVB4ds0R7VN5Tr6I","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen flex flex-col items-center justify-center gap-6","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"Tip Calculator Home"}],["$","$L2",null,{"href":"/tip1","className":"px-6 py-3 bg-pink-500 text-white rounded-xl","children":"Go to Tip 1"}],["$","$L2",null,{"href":"/tip2","className":"px-6 py-3 bg-purple-500 text-white rounded-xl","children":"Go to Tip 2"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/7c92e96509cd355e.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null
