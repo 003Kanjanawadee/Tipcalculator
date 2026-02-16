@@ -2,95 +2,103 @@
 
 import { useState } from "react";
 
-interface BillFormProps {
-  bill: string;
-  setBill: (value: string) => void;
-}
 
-const BillForm = ({ bill, setBill }: BillFormProps) => {
+
+
+function BillInput({
+  bill,
+  setBill,
+}: {
+  bill: number;
+  setBill: (value: number) => void;
+}) {
   return (
-    <div>
-      <label className="block font-semibold mb-2">Bill Amount</label>
+    <div className="flex items-center gap-6 mb-10">
+      <h2 className="text-6xl font-bold">bill</h2>
+
       <input
         type="number"
-        placeholder="Enter bill..."
         value={bill}
-        onChange={(e) => setBill(e.target.value)}
-        className="w-full p-3 rounded-lg border border-gray-300"
+        className="w-[300px] h-[70px] bg-yellow-400 text-center text-3xl font-bold outline-none"
+        onChange={(e) => setBill(Number(e.target.value))}
       />
     </div>
   );
-};
-
-interface HandleTipProps {
-  tipPercent: number;
-  setTipPercent: (value: number) => void;
 }
 
-const HandleTip = ({ tipPercent, setTipPercent }: HandleTipProps) => {
- 
-  const handleClick = () => {
-    setTipPercent(tipPercent + 5);
-  };
-
+// Tip Button Component
+function TipButton({
+  percent,
+  setTipPercent,
+}: {
+  percent: number;
+  setTipPercent: (value: number) => void;
+}) {
   return (
     <button
-      onClick={handleClick}
-      className="w-[140px] py-3 rounded-xl bg-pink-500 text-white font-bold"
+      onClick={() => setTipPercent(percent)}
+      className="w-[160px] h-[100px] bg-sky-200 hover:bg-blue-300 text-2xl font-bold mb-10"
     >
-      Tip {tipPercent}%
+      {percent}%
     </button>
   );
-};
-
-interface ShowSummaryProps {
-  tipTotal: number;
-  billTotal: number;
 }
 
-const ShowSummary = ({ tipTotal, billTotal }: ShowSummaryProps) => {
+
+function ResultBox({ label, value }: { label: string; value: number }) {
   return (
-    <div className="mt-6 space-y-3">
-      <p className="text-lg font-bold">
-        Tip Total: ${tipTotal.toFixed(2)}
-      </p>
-      <p className="text-lg font-bold">
-        Bill Total: ${billTotal.toFixed(2)}
-      </p>
+    <div className="flex justify-between items-center">
+      <h2 className="text-5xl font-bold">{label}</h2>
+
+      <div className="w-[280px] h-[80px] bg-pink-200 flex items-center justify-center text-5xl font-bold">
+        {value.toFixed(0)}
+      </div>
     </div>
   );
-};
+}
+
+
 
 export default function Tip2Page() {
-  const [bill, setBill] = useState("");
+  const [bill, setBill] = useState(0);
   const [tipPercent, setTipPercent] = useState(0);
 
-  const billValue = Number(bill);
 
-  const tipTotal = (billValue * tipPercent) / 100;
-
-  const billTotal = billValue + tipTotal;
+  const tipTotal = (bill * tipPercent) / 100;
+  const billTotal = bill + tipTotal;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-pink-100">
-      <div className="w-[500px] p-8 rounded-3xl shadow-xl bg-white">
-        <h1 className="text-2xl font-bold mb-6 text-center">
-          Tip Calculator Version 2
+    <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="w-[900px] p-10">
+
+        <h1 className="text-4xl font-bold text-blue-600 text-center mb-10">
+          Tip Calculator Tip2
         </h1>
 
+
+        <div className="grid grid-cols-2 gap-10">
     
-        <BillForm bill={bill} setBill={setBill} />
+          <div>
 
- 
-        <div className="mt-6 text-center">
-          <HandleTip
-            tipPercent={tipPercent}
-            setTipPercent={setTipPercent}
-          />
+            <BillInput bill={bill} setBill={setBill} />
+
+       
+            <h2 className="text-6xl font-bold mb-6">Tip</h2>
+
+    
+            <TipButton percent={5} setTipPercent={setTipPercent} />
+
+      
+            <button className="w-[400px] h-[90px] bg-teal-200 text-3xl font-bold">
+              Calculate
+            </button>
+          </div>
+
+          <div className="space-y-10">
+            <ResultBox label="Tip Total" value={tipTotal} />
+            <ResultBox label="Bill Total" value={billTotal} />
+          </div>
         </div>
-
-   
-        <ShowSummary tipTotal={tipTotal} billTotal={billTotal} />
       </div>
     </div>
   );
