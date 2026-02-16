@@ -2,85 +2,45 @@
 
 import { useState } from "react";
 
-function BillInput({
-  bill,
-  setBill,
-}: {
-  bill: number;
-  setBill: (value: number) => void;
-}) {
-  return (
-    <div className="flex items-center gap-6 mb-10">
-      <h2 className="text-6xl font-bold">bill</h2>
-
-      <input
-        type="number"
-        value={bill}
-        className="w-[300px] h-[70px] bg-yellow-400 text-center text-3xl font-bold outline-none"
-        onChange={(e) => setBill(Number(e.target.value))}
-      />
-    </div>
-  );
-}
-
-function TipButton({
-  setTipPercent,
-}: {
-  setTipPercent: (value: number) => void;
-}) {
-  return (
-    <button
-      onClick={() => setTipPercent(5)}
-      className="w-[160px] h-[100px] bg-sky-200 hover:bg-blue-300 text-2xl font-bold mb-10"
-    >
-      5%
-    </button>
-  );
-}
-
-function ResultBox({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex justify-between items-center">
-      <h2 className="text-5xl font-bold">{label}</h2>
-
-      <div className="w-[280px] h-[80px] bg-pink-200 flex items-center justify-center text-5xl font-bold">
-        {value.toFixed(0)}
-      </div>
-    </div>
-  );
-}
-
 export default function Tip2Page() {
-  const [bill, setBill] = useState(0);
-  const [tipPercent, setTipPercent] = useState(0);
+  const [bill, setBill] = useState("");
 
-  const tipTotal = (bill * tipPercent) / 100;
-  const billTotal = bill + tipTotal;
+  const billNumber = Number(bill);
+  const tip = billNumber * 0.05;
+  const total = billNumber + tip;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white">
-      <div className="w-[900px] p-10">
-        <h1 className="text-4xl font-bold text-blue-600 text-center mb-10">
-          Tip Calculator
+    <div className="min-h-screen flex items-center justify-center bg-pink-100">
+      <div className="bg-white p-8 rounded-2xl shadow-lg w-[350px]">
+        <h1 className="text-2xl font-bold text-pink-600 text-center mb-6">
+          Tip Calculator (5%)
         </h1>
 
-        <div className="grid grid-cols-2 gap-10">
-          <div>
-            <BillInput bill={bill} setBill={setBill} />
+        <label className="block text-pink-700 font-medium mb-2">
+          Bill Amount
+        </label>
+        <input
+          type="number"
+          value={bill}
+          onChange={(e) => setBill(e.target.value)}
+          placeholder="Enter bill..."
+          className="w-full p-3 border border-pink-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-400"
+        />
 
-            <h2 className="text-6xl font-bold mb-6">Tip</h2>
+        <div className="mt-6 space-y-3 text-lg">
+          <p className="text-pink-700">
+            Tip (5%):{" "}
+            <span className="font-bold text-pink-600">
+              {bill ? tip.toFixed(2) : "0.00"}
+            </span>
+          </p>
 
-            <TipButton setTipPercent={setTipPercent} />
-
-            <button className="w-[400px] h-[90px] bg-teal-200 text-3xl font-bold">
-              Calculate
-            </button>
-          </div>
-
-          <div className="space-y-10">
-            <ResultBox label="Tip Total" value={tipTotal} />
-            <ResultBox label="Bill Total" value={billTotal} />
-          </div>
+          <p className="text-pink-700">
+            Total:{" "}
+            <span className="font-bold text-pink-600">
+              {bill ? total.toFixed(2) : "0.00"}
+            </span>
+          </p>
         </div>
       </div>
     </div>
